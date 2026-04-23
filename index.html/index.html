@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dominio delle Ere - Pro Edition</title>
+    <style>
+        body { background: #05050a; color: white; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 0; overflow: hidden; }
+        
+        #home-menu { 
+            position: absolute; width: 100%; height: 100%; 
+            background: radial-gradient(circle, #1a1a2e 0%, #05050a 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
+        }
+
+        .menu-box { background: rgba(255,255,255,0.05); padding: 45px; border-radius: 20px; border: 1px solid #d4af37; text-align: center; box-shadow: 0 0 50px rgba(0,0,0,0.6); }
+        
+        .mode-card { 
+            background: #0f0f1a; border: 1px solid #444; padding: 25px; margin: 15px; border-radius: 12px; 
+            cursor: pointer; transition: 0.3s; width: 280px;
+        }
+        .mode-card:hover { border-color: #d4af37; transform: translateY(-5px); background: #1a1a2e; }
+        .mode-card h3 { margin: 0 0 10px 0; color: #d4af37; font-size: 1.6em; }
+
+        #side-panel { 
+            position: absolute; right: 20px; top: 120px; 
+            background: rgba(15, 15, 25, 0.98); padding: 20px; 
+            border: 2px solid #d4af37; border-radius: 12px; 
+            display: none; flex-direction: column; gap: 15px; width: 200px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8); z-index: 10;
+        }
+
+        .stat-box { text-align: center; border-bottom: 1px solid #444; padding-bottom: 15px; }
+        .helmet-icon { font-size: 3.5em; display: block; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+        #txt-reclute { font-size: 2em; font-weight: bold; margin: 5px 0; }
+        .income-tag { color: #00ff00; font-weight: bold; font-size: 1.2em; }
+
+        /* GIOCO SPOSTATO PIÙ IN BASSO */
+        canvas { 
+            background: #000; display: none; border: 1px solid #333; 
+            margin-top: 80px; 
+            box-shadow: 0 0 40px rgba(0,0,0,0.8); 
+        }
+        
+        button { 
+            background: linear-gradient(145deg, #d4af37, #b8962e); color: #000; border: none; padding: 14px; 
+            border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 13px;
+        }
+        button:hover { background: #fff; transform: scale(1.03); }
+        .btn-eco { background: linear-gradient(145deg, #2ecc71, #27ae60) !important; color: white !important; }
+        
+        #ui-top { position: absolute; top: 25px; width: 100%; display: none; justify-content: space-between; padding: 0 80px; box-sizing: border-box; pointer-events: none; z-index: 5; }
+        .num-stat { font-size: 42px; font-weight: bold; text-shadow: 3px 3px 6px black; }
+    </style>
+</head>
+<body>
+
+    <div id="home-menu">
+        <div class="menu-box">
+            <h1 style="color:#d4af37; font-size: 3.8em; margin: 0;">DOMINIO DELLE ERE</h1>
+            <p style="margin-bottom: 40px; color: #aaa;">Strategia e Conquista</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <div class="mode-card" onclick="startMode('loop')">
+                    <h3>♾️ INFINITO</h3>
+                    <p>Resisti al tempo.<br>Difficoltà crescente.</p>
+                </div>
+                <div class="mode-card" onclick="startMode('levels')">
+                    <h3>🏆 LIVELLI</h3>
+                    <p>Conquista i 5 Regni.<br>Tassa del 30% a ogni salto.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ui-top">
+        <div id="top-oro" class="num-stat" style="color: #ffd700;">💰 0</div>
+        <div id="top-forza" class="num-stat" style="color: #ff4444;">0 ⚔️</div>
+    </div>
+
+    <div id="side-panel">
+        <div class="stat-box">
+            <span class="helmet-icon">🪖</span>
+            <div id="txt-reclute">200</div>
+            <div class="income-tag" id="txt-rendita">+$0/s</div>
+        </div>
+        <button onclick="addestraTruppe()">🛡️ +5 RECLUTE<br><small>500 💰</small></button>
+        <button onclick="potenziaArmi()">⚔️ ARMI Lvl. <span id="lvl-armi">1</span><br><small><span id="costo-armi">250</span> 💰</small></button>
+        <button onclick="potenziaEconomia()" class="btn-eco">💰 MERCATI Lvl. <span id="lvl-eco">1</span><br><small><span id="costo-eco">400</span> 💰</small></button>
+    </div>
+
+    <canvas id="gameMap" width="1000" height="600"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
